@@ -54,7 +54,7 @@ private Shooter shooter;
             indexer.indexerSetPower(1);
         }
         if(gamepad1.dpadUpWasPressed()){
-            follower.setHeading(Math.toRadians(0));
+            follower.setHeading(Math.toRadians(180));
             //Math.toRadians(degree)
         }
 
@@ -84,7 +84,7 @@ private Shooter shooter;
 
         if (gamepad2.rightTriggerWasPressed()) {
             shooter.shooter1SetVelocity(-2850);
-            shooter.shooter2SetVelocity(1350);
+            shooter.shooter2SetVelocity(1300);
         }
 
         if (gamepad2.rightTriggerWasReleased()) {
@@ -111,7 +111,7 @@ private Shooter shooter;
         }
 
 
-        if (gamepad2.xWasPressed()) {
+        if (gamepad2.x && shooter.getOneShooterVelocity() >= 955 ){
             telemetry.addLine("buttonPressed");
             shooter.setServoPositionUp();
             indexer.indexerSetPower(1);}

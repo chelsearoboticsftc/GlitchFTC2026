@@ -70,12 +70,12 @@ public class redAutoHiveUp extends OpMode {
 
     public Command autoRoutine() {
         return sequential(
-                instant(()-> shooter.shooter1SetVelocity(1435)),
-                instant(()-> shooter.shooter2SetVelocity(1435)),
+                instant(()-> shooter.shooter1SetVelocity(-2850)),
+                instant(()-> shooter.shooter2SetVelocity(1250)),
                 waitMs(5000),
                 instant(()-> indexer.indexerSetPower(1)),
                 instant(()-> shooter.setServoPositionUp()),
-                waitMs(3000),
+                waitMs(5000),
                 instant(() -> shooter.shooter1SetVelocity(0)),
                 instant(() -> shooter.shooter2SetVelocity(0)),
                 instant(()-> shooter.setServoPositionDown()),
@@ -87,8 +87,11 @@ public class redAutoHiveUp extends OpMode {
                 waitMs(100),
                 instant(() -> intake.intakeSetPower(1)),
                 instant(()-> indexer.indexerSetPower(1)),
-                waitMs(1000),
+                waitMs(2000),
                 follow(follower, path4()),
+                waitMs(1000),
+                instant(() -> intake.intakeSetPower(0)),
+                instant(()-> indexer.indexerSetPower(0)),
                 follow(follower,path5()));
 
 
@@ -115,6 +118,8 @@ public class redAutoHiveUp extends OpMode {
         Pose robotPose = follower.pose(); // returns a Pose object
         telemetry.addData("Robot X", robotPose.x());
         telemetry.addData("Robot Y", robotPose.y());
+        telemetry.addData("Shooter 1 Velocity", shooter.getOneShooterVelocity());
+        telemetry.addData("Shooter 2 Velocity", shooter.getTwoShooterVelocity());
         telemetry.addData("Robot Heading", Math.toDegrees(robotPose.heading()));
         telemetry.update();
     }

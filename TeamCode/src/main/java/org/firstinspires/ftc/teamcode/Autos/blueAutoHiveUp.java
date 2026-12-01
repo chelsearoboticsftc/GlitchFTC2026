@@ -34,17 +34,16 @@ public class blueAutoHiveUp extends OpMode {
     private final PoseFactory poseFactory = PoseFactory.degrees();
 
     private final Pose start = poseFactory.of(79.5833, 132.7654, 90);
-    private final Pose path1 = poseFactory.of(98.3627, 125.9661, 0);
-    private final Pose path1Control1 = poseFactory.of(82.4806, 105.0331, 0);
-    private final Pose point2Start = poseFactory.of(98.3627, 125.9661, 0);
-    private final Pose point2 = poseFactory.of(128.4622, 132.2786, 0);
-    private final Pose point2Control1 = poseFactory.of(103.2313, 133.1319, 0);
-    private final Pose point3Start = poseFactory.of(128.4622, 132.2786, 0);
-    private final Pose point3 = poseFactory.of(132.9221, 50.8324, 0);
+    private final Pose path1 = poseFactory.of(95.9925, 122.1738, 0);
+    private final Pose point2Start = poseFactory.of(95.9925, 122.1738, 0);
+    private final Pose point2 = poseFactory.of(123.7273, 133.0269, 0);
+    private final Pose point2Control1 = poseFactory.of(108.362, 133.2385, 0);
+    private final Pose point3Start = poseFactory.of(123.7273, 133.0269, 0);
+    private final Pose point3 = poseFactory.of(129.8409, 49.8843, 180);
     private final Pose point3Control1 = poseFactory.of(103.5622, 58.4681, 0);
 
     public Path path1() {
-        return Paths.curve(start, path1Control1, path1).linear(start, path1);
+        return Paths.line(start, path1).linear(start, path1);
     }
 
     public Path path2() {
@@ -57,8 +56,8 @@ public class blueAutoHiveUp extends OpMode {
     private Command autoRoutine() {
         return sequential(
 
-                instant(()-> shooter.shooter1SetVelocity(1435)),
-                instant(()-> shooter.shooter2SetVelocity(1435)),
+                instant(()-> shooter.shooter1SetVelocity(-2850)),
+                instant(()-> shooter.shooter2SetVelocity(1370)),
                 waitMs(5000),
                 instant(()-> indexer.indexerSetPower(1)),
                 instant(()-> shooter.setServoPositionUp()),
@@ -69,11 +68,14 @@ public class blueAutoHiveUp extends OpMode {
                 instant(()-> indexer.indexerSetPower(0)),
                 follow(follower, path1()),
                 instant(() -> intake.setServoPositionDown()),
-                waitMs(100),
+                waitMs(75),
                 instant(() -> intake.intakeSetPower(1)),
                 instant(()-> indexer.indexerSetPower(1)),
                 waitMs(1000),
                 follow(follower, path2()),
+                waitMs(2000),
+                instant(() -> intake.intakeSetPower(0)),
+                instant(()-> indexer.indexerSetPower(0)),
                 follow(follower, path3()));
 
 
