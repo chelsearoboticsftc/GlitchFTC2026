@@ -71,8 +71,8 @@ public class redAutoHiveUp extends OpMode {
     public Command autoRoutine() {
         return sequential(
                 instant(()-> shooter.shooter1SetVelocity(-2850)),
-                instant(()-> shooter.shooter2SetVelocity(1250)),
-                waitMs(5000),
+                instant(()-> shooter.shooter2SetVelocity(1200)),
+                waitMs(7000),
                 instant(()-> indexer.indexerSetPower(1)),
                 instant(()-> shooter.setServoPositionUp()),
                 waitMs(5000),

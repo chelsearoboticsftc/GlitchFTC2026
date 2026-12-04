@@ -80,7 +80,7 @@ public class experimentalTwoShotRed extends OpMode{
 
 
                 instant(()-> shooter.shooter1SetVelocity(-2850)),
-                instant(()-> shooter.shooter2SetVelocity(1285)),
+                instant(()-> shooter.shooter2SetVelocity(1375)),
                 waitMs(4000),
                 instant(()-> indexer.indexerSetPower(1)),
                 instant(()-> shooter.setServoPositionUp()),
@@ -102,7 +102,7 @@ public class experimentalTwoShotRed extends OpMode{
                 instant(()-> indexer.indexerSetPower(0)),
                 follow(follower, path4()),
                 instant(()-> shooter.shooter1SetVelocity(-2850)),
-                instant(()-> shooter.shooter2SetVelocity(1285)),
+                instant(()-> shooter.shooter2SetVelocity(1515)),
                 waitMs(3000),
                 instant(()-> indexer.indexerSetPower(1)),
                 instant(()-> shooter.setServoPositionUp()),
