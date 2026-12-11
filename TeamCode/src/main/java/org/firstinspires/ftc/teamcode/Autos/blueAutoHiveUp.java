@@ -57,7 +57,7 @@ public class blueAutoHiveUp extends OpMode {
         return sequential(
 
                 instant(()-> shooter.shooter1SetVelocity(-2850)),
-                instant(()-> shooter.shooter2SetVelocity(1200)),
+                instant(()-> shooter.shooter2SetVelocity(830)),
                 waitMs(7000),
                 instant(()-> indexer.indexerSetPower(1)),
                 instant(()-> shooter.setServoPositionUp()),
@@ -68,7 +68,7 @@ public class blueAutoHiveUp extends OpMode {
                 instant(()-> indexer.indexerSetPower(0)),
                 follow(follower, path1()),
                 instant(() -> intake.setServoPositionDown()),
-                waitMs(75),
+                waitMs(100),
                 instant(() -> intake.intakeSetPower(1)),
                 instant(()-> indexer.indexerSetPower(1)),
                 waitMs(1000),

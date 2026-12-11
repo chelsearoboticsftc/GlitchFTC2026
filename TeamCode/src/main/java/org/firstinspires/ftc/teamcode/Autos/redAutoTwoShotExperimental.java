@@ -97,7 +97,7 @@ public class redAutoTwoShotExperimental extends OpMode{
     public Command autoRoutine() {
         return sequential(
                 instant(()-> shooter.shooter1SetVelocity(-2850)),
-                instant(()-> shooter.shooter2SetVelocity(1375)),
+                instant(()-> shooter.shooter2SetVelocity(1305)),
                 waitMs(4000),
                 instant(()-> indexer.indexerSetPower(1)),
                 instant(()-> shooter.setServoPositionUp()),

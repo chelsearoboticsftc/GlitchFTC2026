@@ -45,7 +45,7 @@ public class redAutoHiveDown extends OpMode {
         return sequential(
                 waitMs(10000),
                 instant(() -> shooter.shooter1SetVelocity(-2850)),
-                instant(() -> shooter.shooter2SetVelocity(1175)),
+                instant(() -> shooter.shooter2SetVelocity(1075)),
                 waitMs(7000),
                 instant(()-> indexer.indexerSetPower(1)),
                 instant(()-> shooter.setServoPositionUp()),

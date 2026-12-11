@@ -47,8 +47,8 @@ public class blueAutoHiveDown extends OpMode {
         return sequential(
                 waitMs(10000),
                 instant(() -> shooter.shooter1SetVelocity(-2850)),
-                instant(() -> shooter.shooter2SetVelocity(1345)),
-                waitMs(5000),
+                instant(() -> shooter.shooter2SetVelocity(1225)),
+                waitMs(5500),
                 instant(()-> indexer.indexerSetPower(1)),
                 instant(()-> shooter.setServoPositionUp()),
                 waitMs(5000),

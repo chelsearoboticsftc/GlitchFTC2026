@@ -49,15 +49,14 @@ public class exampleTeleOpBlueFieldCentric extends OpMode {
                 follower.pose().heading()
         );
 
-        if (gamepad1.rightTriggerWasPressed()) {
-            intake.intakeSetPower(1);
-            indexer.indexerSetPower(1);
-        }
         if(gamepad1.dpadUpWasPressed()){
             follower.setHeading(Math.toRadians(0));
             //Math.toRadians(degree)
         }
-
+        if (gamepad1.rightTriggerWasPressed()) {
+            intake.intakeSetPower(1);
+            indexer.indexerSetPower(1);
+        }
 
         if (gamepad1.rightTriggerWasReleased()) {
             intake.intakeSetPower(0);
@@ -72,10 +71,20 @@ public class exampleTeleOpBlueFieldCentric extends OpMode {
             indexer.indexerSetPower(0);
         }
 
+        if (gamepad2.aWasPressed()) {
+        indexer.indexerSetPower(-1);
+        intake.intakeSetPower(-1);
+    }
+
+        if (gamepad2.aWasReleased()) {
+        indexer.indexerSetPower(0);
+        intake.intakeSetPower(0);
+    }
+
 
         if (gamepad2.rightTriggerWasPressed()) {
             shooter.shooter1SetVelocity(-2850);
-            shooter.shooter2SetVelocity(1300);
+            shooter.shooter2SetVelocity(1350);
         }
 
         if (gamepad2.rightTriggerWasReleased()) {
@@ -102,7 +111,7 @@ public class exampleTeleOpBlueFieldCentric extends OpMode {
         }
 
 
-        if (gamepad2.x && shooter.getOneShooterVelocity() >= 955 ) {
+        if (gamepad2.x && shooter.getOneShooterVelocity() >= 975 ) {
             telemetry.addLine("buttonPressed");
             shooter.setServoPositionUp();
             indexer.indexerSetPower(1);}

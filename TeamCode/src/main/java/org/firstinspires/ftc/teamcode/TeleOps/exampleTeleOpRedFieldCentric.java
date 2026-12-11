@@ -73,7 +73,7 @@ private Shooter shooter;
         }
         if (gamepad2.aWasPressed()) {
             indexer.indexerSetPower(-1);
-            intake.intakeSetPower(1);
+            intake.intakeSetPower(-1);
         }
 
         if (gamepad2.aWasReleased()) {
@@ -84,7 +84,7 @@ private Shooter shooter;
 
         if (gamepad2.rightTriggerWasPressed()) {
             shooter.shooter1SetVelocity(-2850);
-            shooter.shooter2SetVelocity(1300);
+            shooter.shooter2SetVelocity(1350);
         }
 
         if (gamepad2.rightTriggerWasReleased()) {
@@ -111,7 +111,7 @@ private Shooter shooter;
         }
 
 
-        if (gamepad2.x && shooter.getOneShooterVelocity() >= 955 ){
+        if (gamepad2.x && shooter.getOneShooterVelocity() >= 975 ){
             telemetry.addLine("buttonPressed");
             shooter.setServoPositionUp();
             indexer.indexerSetPower(1);}
